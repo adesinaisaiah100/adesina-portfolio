@@ -12,6 +12,9 @@ export type AgentToolName =
 export interface ProjectShot {
   src: string;
   caption: string;
+  width: number;
+  height: number;
+  blurDataURL: string;
 }
 
 export interface ProjectHighlight {
@@ -65,15 +68,24 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     repoUrl: null,
     shots: [
       {
-        src: "/shots/corecv_1.jpg",
+        src: "/shots/corecv_1.webp",
+        width: 1280,
+        height: 604,
+        blurDataURL: "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoMAAYAA8BgJZQCdADczH3AAP710vizfx88Jwmrxky1987D6XvAeIAA",
         caption: 'Landing page: "Your professional record, built on what you have actually done."',
       },
       {
-        src: "/shots/corecv_2.jpg",
+        src: "/shots/corecv_2.webp",
+        width: 1280,
+        height: 614,
+        blurDataURL: "data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoMAAYAA8BgJaQAA3AA/vLCAAA=",
         caption: "Command Center: profile strength, activity overview, and role-alignment workspace.",
       },
       {
-        src: "/shots/corecv_3.jpg",
+        src: "/shots/corecv_3.webp",
+        width: 1280,
+        height: 1280,
+        blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMAAwAA8BgJYwCdAD0DhVsYcsAAPa968Ga4FFLRYI+YN/a0h1GR3y8rFiq97qoKBPr9sxEuCqfxkEui7GOskDHRI6K+8AA",
         caption: "Master Vault: persistent evidence-backed professional record.",
       },
     ],
@@ -148,7 +160,10 @@ gsap + lenis + framer-motion + shadcn/ui + dodopayments`,
     repoUrl: "https://github.com/adesinaisaiah100/settlement-agent",
     shots: [
       {
-        src: "/shots/settlement_1.jpg",
+        src: "/shots/settlement_1.webp",
+        width: 1280,
+        height: 609,
+        blurDataURL: "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoMAAYAA8BgJaQAA3AA/vLUvm/BRAAA",
         caption:
           "Payout Settlements & Double-Entry Audit dashboard with Stripe fee reclamation, tax isolation, and zero-variance verification.",
       },
@@ -224,15 +239,24 @@ cp .env.example .env
     repoUrl: null,
     shots: [
       {
-        src: "/shots/lexguard_1.jpg",
+        src: "/shots/lexguard_1.webp",
+        width: 1280,
+        height: 605,
+        blurDataURL: "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoMAAYAA8BgJaQAApz/H1/AAP6KdnT0GkAEduk3a0D/JAJzafp+6/oAAAA=",
         caption: "Ask & Check workspace with grounded streaming answers and synchronized Original PDF clause viewer.",
       },
       {
-        src: "/shots/lexguard_2.jpg",
+        src: "/shots/lexguard_2.webp",
+        width: 1280,
+        height: 605,
+        blurDataURL: "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoMAAYAA8BgJaQAAudQI1wAAPw/hvizxq+WwAAA",
         caption: "Policy Conflicts governance view detecting internal handbook rules that violate statutory labour law.",
       },
       {
-        src: "/shots/lexguard_3.jpg",
+        src: "/shots/lexguard_3.webp",
+        width: 1280,
+        height: 605,
+        blurDataURL: "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoMAAYAA8BgJZQCdAFAAAD+8MphvWGL1vAjcGkwHAAAAA==",
         caption: "Live Slack @LexGuard check returning NEEDS_APPROVAL verdict, conditions, approver, and clause citations.",
       },
     ],
@@ -308,7 +332,10 @@ uv run python -m lexguard.channels.slack_socket      # Live Slack Socket Mode`,
     repoUrl: "https://github.com/adesinaisaiah100/atendee",
     shots: [
       {
-        src: "/shots/atendee_1.jpg",
+        src: "/shots/atendee_1.webp",
+        width: 1280,
+        height: 760,
+        blurDataURL: "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoMAAcAA8BgJZwAAudlAPQAAP73gb+V0kslTatYM1aAAA==",
         caption: "Atendee dark-mode workspace entry with organization management, offline kiosk check-in, and cloud sync.",
       },
     ],
@@ -383,7 +410,10 @@ npm run dev   # Live production: https://atendee.vercel.app`,
     repoUrl: null,
     shots: [
       {
-        src: "/shots/clipdrop_1.jpg",
+        src: "/shots/clipdrop_1.webp",
+        width: 1280,
+        height: 760,
+        blurDataURL: "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoMAAcAA8BgJZwABAAAAP7yMY3CZC/9KagSGAAA",
         caption: "ClipDrop live WebAuthn Passkey unlock screen on Cloudflare Pages with zero query-param token leaks.",
       },
     ],
@@ -457,15 +487,24 @@ Local MCP:  node local-mcp/index.mjs (clipdrop_push_local_file / download)`,
     repoUrl: "https://github.com/adesinaisaiah100/wattwise",
     shots: [
       {
-        src: "/shots/wattwise_1.jpg",
+        src: "/shots/wattwise_1.webp",
+        width: 1280,
+        height: 613,
+        blurDataURL: "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoMAAYAA8BgJZwAAtz5Sq0AAP71FiZHmam+7i1a7/fVPC23ueucQAAA",
         caption: "WattWise home: choose Prepaid meter planning or Postpaid bill analysis.",
       },
       {
-        src: "/shots/wattwise_2.jpg",
+        src: "/shots/wattwise_2.webp",
+        width: 1050,
+        height: 888,
+        blurDataURL: "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoMAAoAA8BgJaQAAudmm49QAAD+9NgpJNkUqyc2dayagAAA",
         caption: "AI-assisted routine plan showing daily kWh reduction, Naira savings, and appliance-by-appliance bars.",
       },
       {
-        src: "/shots/wattwise_3.jpg",
+        src: "/shots/wattwise_3.webp",
+        width: 1047,
+        height: 728,
+        blurDataURL: "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoMAAgAA8BgJaQAA3AA/vMfk6DWB0wAAAA=",
         caption: "Postpaid bill analysis comparing estimated household appliance load against billed units.",
       },
     ],
@@ -540,7 +579,10 @@ python app.py`,
     repoUrl: null,
     shots: [
       {
-        src: "/shots/agentbrain_1.jpg",
+        src: "/shots/agentbrain_1.webp",
+        width: 1280,
+        height: 760,
+        blurDataURL: "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABQAQCdASoMAAcAA8BgJZwABAAAAP7ydYiqDLIkMAA=",
         caption: "Real Agent Brain directory topology: 44 project contexts, 18 curated SKILL.md modules, and global rules.",
       },
     ],

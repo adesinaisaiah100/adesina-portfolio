@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
-import { TiltedAgentTiles } from "@/components/BrandIcons";
+import { TiltedAgentTiles } from "@/components/AgentIcons";
 import type { PortfolioProject } from "@/data/projects";
 
 interface ProjectDetailClientProps {
@@ -65,8 +66,17 @@ export function ProjectDetailClient({ project, nextProject }: ProjectDetailClien
 
         <div className="gallery-stage">
           <div className="gallery-main">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={activeShot.src} alt={`${project.name} screenshot`} />
+            <Image
+              src={activeShot.src}
+              alt={`${project.name} screenshot`}
+              width={activeShot.width}
+              height={activeShot.height}
+              priority
+              placeholder="blur"
+              blurDataURL={activeShot.blurDataURL}
+              quality={85}
+              sizes="(max-width: 980px) 94vw, 1200px"
+            />
           </div>
           <div className="gallery-bar">
             <span className="gallery-caption">{activeShot.caption}</span>
@@ -80,8 +90,14 @@ export function ProjectDetailClient({ project, nextProject }: ProjectDetailClien
                     onClick={() => setActiveShotIndex(idx)}
                     aria-label={`View screen ${idx + 1}`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={shot.src} alt={`${project.name} thumbnail ${idx + 1}`} />
+                    <Image
+                      src={shot.src}
+                      alt={`${project.name} thumbnail ${idx + 1}`}
+                      width={shot.width}
+                      height={shot.height}
+                      quality={70}
+                      sizes="96px"
+                    />
                   </button>
                 ))}
               </div>

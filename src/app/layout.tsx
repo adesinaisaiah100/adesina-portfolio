@@ -17,7 +17,7 @@ const archivoBlack = Archivo_Black({
 });
 
 const bigShoulders = Big_Shoulders({
-  weight: ["800", "900"],
+  weight: ["900"],
   subsets: ["latin"],
   variable: "--font-tall",
   display: "swap",
@@ -32,15 +32,18 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#09090b",
   colorScheme: "dark",
 };

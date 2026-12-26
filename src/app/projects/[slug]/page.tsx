@@ -23,7 +23,8 @@ export async function generateMetadata({
     return { title: "Project Not Found" };
   }
 
-  const ogImage = project.shots[0]?.src ?? "/og-image.jpg";
+  const rawShot = project.shots[0]?.src ?? "/og-image.jpg";
+  const ogImage = rawShot.endsWith(".webp") ? rawShot.replace(/\.webp$/, ".jpg") : rawShot;
 
   return {
     title: project.name,
