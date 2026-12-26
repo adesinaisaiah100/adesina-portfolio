@@ -192,6 +192,85 @@ export function HomeClient() {
         });
       });
 
+      mm.add("(max-width: 980px)", () => {
+        // 1. Mobile Portrait Smooth Scroll Depth Glide into About Me
+        gsap.to("#hero-portrait", {
+          y: 26,
+          scale: 0.94,
+          opacity: 0.9,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top bottom",
+            end: "top 25%",
+            scrub: 0.75,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // 2. Ambient Floating Motion + Scroll Parallax on Mobile Ghost Code Cards
+        gsap.to(".ghost-1", {
+          y: -8,
+          duration: 3.2,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+        gsap.to(".ghost-2", {
+          y: 8,
+          duration: 3.6,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+
+        // 3. Touch-Friendly Scroll-Activated Hollow-to-Solid Fill for 01-04 Capabilities
+        document.querySelectorAll<HTMLElement>(".cap-row").forEach((row) => {
+          ScrollTrigger.create({
+            trigger: row,
+            start: "top 64%",
+            end: "bottom 36%",
+            toggleClass: "is-active",
+          });
+        });
+
+        // 4. Mobile Sticky Project Folder Deck Scale Depth
+        const folders = Array.from(document.querySelectorAll<HTMLElement>(".project-folder"));
+        folders.forEach((folder, idx) => {
+          if (idx === folders.length - 1) return;
+          const nextFolder = folders[idx + 1];
+          gsap.to(folder, {
+            scale: 0.96,
+            opacity: 0.86,
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextFolder,
+              start: "top 78%",
+              end: "top 22%",
+              scrub: 0.65,
+            },
+          });
+        });
+      });
+
+      // Staggered Tilt-Pop Wave for Inline Agent & Stack Icon Tiles in About Me (Desktop + Mobile)
+      const aboutTiles = document.querySelectorAll<HTMLElement>("#about .inline-icons .app-tile");
+      if (aboutTiles.length > 0) {
+        gsap.from(aboutTiles, {
+          scale: 0.7,
+          y: 14,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.045,
+          ease: "back.out(1.6)",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 75%",
+            once: true,
+          },
+        });
+      }
+
       const manifesto = document.getElementById("about-manifesto");
       if (manifesto) {
         const tokens = Array.from(manifesto.querySelectorAll<HTMLElement>(".w-tok"));

@@ -725,7 +725,8 @@ section[id] {
   transition: background 0.28s ease, transform 0.28s ease;
 }
 
-.cap-row:hover {
+.cap-row:hover,
+.cap-row.is-active {
   background: rgba(11, 11, 14, 0.045);
 }
 
@@ -741,7 +742,8 @@ section[id] {
   user-select: none;
 }
 
-.cap-row:hover .cap-num {
+.cap-row:hover .cap-num,
+.cap-row.is-active .cap-num {
   color: var(--light-text);
   transform: translateX(6px);
 }
@@ -755,7 +757,8 @@ section[id] {
   transition: transform 0.26s ease;
 }
 
-.cap-row:hover .cap-content h3 {
+.cap-row:hover .cap-content h3,
+.cap-row.is-active .cap-content h3 {
   transform: translateX(4px);
 }
 
@@ -1824,13 +1827,46 @@ section[id] {
 
 /* ================= RESPONSIVE BREAKPOINTS ================= */
 @media (max-width: 980px) {
-  .sticky-portrait-layer { position: static; padding-top: 66px; }
-  .sticky-portrait-frame { position: static; height: auto; min-height: auto; max-height: none; }
-  .hero { height: auto; max-height: none; min-height: auto; padding-top: 8px; padding-bottom: 32px; }
-  .cover-top-name h1 { font-size: clamp(2.8rem, 13.8vw, 5.2rem); }
-  .surname-split-row { position: static; transform: none; gap: 4px; margin-top: 6px; }
-  .surname-half { font-size: clamp(2.55rem, 11.4vw, 4.4rem); -webkit-text-stroke: 1.4px rgba(246, 246, 243, 0.9); }
-  .cover-portrait { height: 290px; margin-top: 4px; }
+  .hero-about-stage {
+    overflow-x: clip;
+  }
+  .sticky-portrait-layer {
+    position: relative;
+    z-index: 3;
+    padding-top: 66px;
+  }
+  .sticky-portrait-frame {
+    position: static;
+    height: auto;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .hero {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    padding-top: 8px;
+    padding-bottom: 32px;
+    overflow: visible;
+  }
+  .cover-top-name h1 {
+    font-size: clamp(2.8rem, 13.8vw, 5.2rem);
+  }
+  .surname-split-row {
+    position: static;
+    transform: none;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .surname-half {
+    font-size: clamp(2.55rem, 11.4vw, 4.4rem);
+    -webkit-text-stroke: 1.4px rgba(246, 246, 243, 0.9);
+  }
+  .cover-portrait {
+    height: 290px;
+    margin-top: 4px;
+  }
   .cover-flank-left,
   .cover-flank-right {
     position: static;
@@ -1839,14 +1875,109 @@ section[id] {
     align-items: center;
     margin-top: 18px;
   }
-  .cover-socials { justify-content: center; }
-  .title-emblem { align-items: center; }
-  .title-lockup { padding-right: 0; border-right: none; text-align: center; }
-  .title-main { white-space: normal; }
-  .ghost-layer { display: none; }
-  .about-section { min-height: auto; padding: 48px 0 64px; }
-  .about-layout { grid-template-columns: 1fr; }
-  .project-folder { position: static; }
+  .cover-socials {
+    justify-content: center;
+  }
+  .title-emblem {
+    align-items: center;
+  }
+  .title-lockup {
+    padding-right: 0;
+    border-right: none;
+    text-align: center;
+  }
+  .title-main {
+    white-space: normal;
+  }
+  /* Mobile Ghost Code Cards flanking the portrait cleanly inside overflow-x: clip */
+  .ghost-layer {
+    display: block;
+    position: absolute;
+    top: -280px;
+    left: 0;
+    right: 0;
+    height: 360px;
+    z-index: 1;
+    opacity: 0.56;
+    overflow: visible;
+  }
+  .ghost-card {
+    width: 210px;
+    padding: 9px 11px;
+    font-size: 8.5px;
+    line-height: 1.48;
+  }
+  .ghost-1 {
+    top: 42px;
+    left: -58px;
+    transform: perspective(700px) rotateY(14deg) rotateZ(-7deg) scale(0.82);
+  }
+  .ghost-2 {
+    top: 56px;
+    right: -58px;
+    transform: perspective(700px) rotateY(-14deg) rotateZ(7deg) scale(0.82);
+  }
+  .ghost-3 {
+    display: none;
+  }
+  .about-section {
+    min-height: auto;
+    padding: 48px 0 64px;
+  }
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+  /* Mobile Sticky Stacking Project Cards (Compact Deck) */
+  .stack-cards {
+    gap: 20px;
+  }
+  .project-folder {
+    position: sticky;
+    top: calc(64px + var(--i, 0) * 10px);
+    padding: 16px 16px 18px;
+    border-radius: 18px;
+    transform-origin: top center;
+    will-change: transform;
+  }
+  .folder-head {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .folder-title-group {
+    gap: 12px;
+  }
+  .folder-num {
+    font-size: 2.3rem;
+  }
+  .folder-name {
+    font-size: 1.12rem;
+  }
+  .folder-sub {
+    font-size: 12px;
+  }
+  .folder-actions {
+    width: 100%;
+  }
+  .folder-actions .btn {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+  .shot-frame-main {
+    aspect-ratio: 16 / 9.2;
+    max-height: 210px;
+  }
+  .shot-frame-sub {
+    display: none;
+  }
+  .project-summary-box {
+    padding: 14px 15px;
+    gap: 10px;
+  }
+  .project-summary-box p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
   .project-bento,
   .contact-grid,
   .shelf-grid,
@@ -1858,12 +1989,64 @@ section[id] {
   .test-grid {
     grid-template-columns: 1fr;
   }
-  .toolkit-row { grid-template-columns: 1fr; gap: 14px; }
-  .cap-row { grid-template-columns: 82px 1fr; gap: 16px; padding: 22px 10px; margin-inline: -10px; }
-  .cap-meta { display: none; }
+  .toolkit-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .cap-row {
+    grid-template-columns: 76px 1fr;
+    gap: 16px;
+    padding: 22px 12px;
+    margin-inline: -12px;
+  }
+  .cap-meta {
+    display: none;
+  }
   .nav-links,
-  .header-desktop-cta { display: none; }
-  .mobile-menu-btn { display: inline-flex; }
-  .footer-shell { padding: 28px 22px 22px; }
-  .companies-strip { padding: 22px 20px; }
+  .header-desktop-cta {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .companies-strip {
+    padding: 22px 18px;
+  }
+  /* Mobile Footer - Zero double padding, zero name clipping, balanced 2-column links */
+  .site-footer {
+    padding: 0 12px 16px;
+  }
+  .site-footer .footer-shell {
+    width: 100%;
+    border-radius: 20px;
+    padding: 26px 20px 20px;
+  }
+  .footer-top {
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 22px;
+  }
+  .footer-name {
+    font-size: clamp(1.18rem, 6.2vw, 1.85rem);
+    line-height: 0.96;
+  }
+  .footer-shell .cover-socials {
+    justify-content: flex-start;
+    margin-top: 14px;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px;
+    width: 100%;
+  }
+  .footer-col a {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .footer-bottom {
+    padding-top: 16px;
+    font-size: 12px;
+    gap: 6px 16px;
+  }
 }
