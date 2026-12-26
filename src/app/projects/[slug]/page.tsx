@@ -20,12 +20,37 @@ export async function generateMetadata({
   const project = PORTFOLIO_PROJECTS.find((p) => p.id === slug);
 
   if (!project) {
-    return { title: "Project Not Found | Adesina Oluwatimileyin" };
+    return { title: "Project Not Found" };
   }
 
+  const ogImage = project.shots[0]?.src ?? "/og-image.jpg";
+
   return {
-    title: `${project.name} | Adesina Oluwatimileyin`,
+    title: project.name,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.id}`,
+    },
+    openGraph: {
+      title: `${project.name} | Adesina Oluwatimileyin`,
+      description: project.summary,
+      url: `/projects/${project.id}`,
+      type: "article",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${project.name} — ${project.role}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | Adesina Oluwatimileyin`,
+      description: project.summary,
+      images: [ogImage],
+    },
   };
 }
 

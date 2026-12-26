@@ -7,9 +7,34 @@ import { HardwareCopyButton } from "@/components/HardwareCopyButton";
 import { HARDWARE_LAB_ARCHIVE, HARDWARE_TESTS } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Embedded & Hardware Projects | Adesina Oluwatimileyin",
+  title: "Embedded & Hardware Projects",
   description:
     "ESP32 sensor-fusion obstacle-avoiding robot firmware with 1D Kalman filtering, ZUPT velocity drift reset, closed-loop yaw correction, and 6 host-side C++ hardware-mock unit tests.",
+  alternates: {
+    canonical: "/hardware",
+  },
+  openGraph: {
+    title: "Embedded & Hardware Projects | Adesina Oluwatimileyin",
+    description:
+      "ESP32 sensor-fusion obstacle-avoiding robot firmware with 1D Kalman filtering, ZUPT velocity drift reset, and host-side C++ unit tests.",
+    url: "/hardware",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Adesina Oluwatimileyin — Embedded & Hardware Projects",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Embedded & Hardware Projects | Adesina Oluwatimileyin",
+    description:
+      "ESP32 sensor-fusion obstacle-avoiding robot firmware with 1D Kalman filtering, ZUPT velocity drift reset, and host-side C++ unit tests.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 const TEST_COMMAND =
