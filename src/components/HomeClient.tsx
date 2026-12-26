@@ -158,7 +158,7 @@ export function HomeClient() {
         delay: 0.08,
         ease: "power3.out",
       });
-      gsap.from(".cover-portrait", { y: 32, opacity: 0, duration: 0.95, delay: 0.12, ease: "power3.out" });
+      gsap.from(".cover-portrait img", { y: 32, opacity: 0, duration: 0.95, delay: 0.12, ease: "power3.out" });
       gsap.from(".hero-prequel, .title-emblem", {
         y: 18,
         opacity: 0,
@@ -193,15 +193,14 @@ export function HomeClient() {
       });
 
       mm.add("(max-width: 980px)", () => {
-        // 1. Mobile Portrait Smooth Scroll Depth Glide into About Me
+        // 1. Mobile Portrait Smooth Scroll Depth Glide into About Me (zero opacity conflict)
         gsap.to("#hero-portrait", {
-          y: 26,
-          scale: 0.94,
-          opacity: 0.9,
+          y: 18,
+          scale: 0.96,
           ease: "none",
           scrollTrigger: {
             trigger: "#about",
-            start: "top bottom",
+            start: "top 92%",
             end: "top 25%",
             scrub: 0.75,
             invalidateOnRefresh: true,
@@ -341,28 +340,67 @@ export function HomeClient() {
     setSubmitting(true);
     setStatus(null);
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message }),
-      });
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+    const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
-      if (!res.ok || !data.ok) {
-        setStatus({
-          type: "error",
-          text: data.error || "Something went wrong. Please email adesinaisaiah100@gmail.com directly.",
+    try {
+      if (web3FormsKey) {
+        // Official Web3Forms free-plan client-side submission (avoids serverless IP 403s)
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            from_name: "Adesina Portfolio",
+            subject: `[Portfolio] ${subject}`,
+            name,
+            email,
+            message,
+            botcheck: "",
+          }),
         });
+        const data = (await res.json()) as { success?: boolean; message?: string };
+
+        if (!res.ok || !data.success) {
+          setStatus({
+            type: "error",
+            text: data.message || "Could not send message right now. Please email adesinaisaiah100@gmail.com directly.",
+          });
+        } else {
+          setStatus({
+            type: "ok",
+            text: "Message sent! Adesina will reply directly to your email.",
+          });
+          setName("");
+          setEmail("");
+          setSubject("");
+          setMessage("");
+        }
       } else {
-        setStatus({
-          type: "ok",
-          text: data.message || "Message received! I will respond directly to your email.",
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, subject, message }),
         });
-        setName("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
+        const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+
+        if (!res.ok || !data.ok) {
+          setStatus({
+            type: "error",
+            text: data.error || "Something went wrong. Please email adesinaisaiah100@gmail.com directly.",
+          });
+        } else {
+          setStatus({
+            type: "ok",
+            text: data.message || "Message received! I will respond directly to your email.",
+          });
+          setName("");
+          setEmail("");
+          setSubject("");
+          setMessage("");
+        }
       }
     } catch {
       setStatus({
